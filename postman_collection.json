@@ -1,0 +1,102 @@
+{
+  "info": {
+    "name": "Practica Semana 13 - UNCP APIs",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {"key": "baseUrl", "value": "http://127.0.0.1:8000"},
+    {"key": "token", "value": ""}
+  ],
+  "item": [
+    {
+      "name": "Obtener token",
+      "request": {
+        "method": "POST",
+        "header": [{"key": "Content-Type", "value": "application/json"}],
+        "url": "{{baseUrl}}/api/token/",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"username\": \"admin\",\n  \"password\": \"Admin123!\"\n}"
+        }
+      }
+    },
+    {
+      "name": "Listar libros",
+      "request": {"method": "GET", "url": "{{baseUrl}}/api/libros/?categoria=ingenieria&anio__gte=2020&ordering=-anio"}
+    },
+    {
+      "name": "Detalle libro",
+      "request": {"method": "GET", "url": "{{baseUrl}}/api/libros/1/"}
+    },
+    {
+      "name": "Crear libro",
+      "request": {
+        "method": "POST",
+        "header": [
+          {"key": "Authorization", "value": "Token {{token}}"},
+          {"key": "Content-Type", "value": "application/json"}
+        ],
+        "url": "{{baseUrl}}/api/libros/",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"isbn\": \"978-TEST-001\",\n  \"titulo\": \"Libro de prueba\",\n  \"autor\": {\n    \"nombre\": \"Autor prueba\",\n    \"nacionalidad\": \"Peruana\",\n    \"biografia\": \"Biografia\"\n  },\n  \"editorial\": \"UNCP\",\n  \"anio\": 2026,\n  \"categoria\": \"ingenieria\",\n  \"stock\": 5,\n  \"estante\": \"A1\",\n  \"piso\": \"1\"\n}"
+        }
+      }
+    },
+    {
+      "name": "Prestamos vencidos",
+      "request": {
+        "method": "GET",
+        "header": [{"key": "Authorization", "value": "Token {{token}}"}],
+        "url": "{{baseUrl}}/api/prestamos/vencidos/"
+      }
+    },
+    {
+      "name": "Listar productos",
+      "request": {"method": "GET", "url": "{{baseUrl}}/api/productos/?marca=Dell&precio_min=500&precio_max=2000&ordering=-precio"}
+    },
+    {
+      "name": "Buscar productos",
+      "request": {"method": "GET", "url": "{{baseUrl}}/api/productos/?search=Tecnologico&ordering=-precio"}
+    },
+    {
+      "name": "Ver carrito",
+      "request": {
+        "method": "GET",
+        "header": [{"key": "Authorization", "value": "Token {{token}}"}],
+        "url": "{{baseUrl}}/api/carrito/"
+      }
+    },
+    {
+      "name": "Agregar al carrito",
+      "request": {
+        "method": "POST",
+        "header": [
+          {"key": "Authorization", "value": "Token {{token}}"},
+          {"key": "Content-Type", "value": "application/json"}
+        ],
+        "url": "{{baseUrl}}/api/carrito/agregar/",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"producto\": 1,\n  \"cantidad\": 1\n}"
+        }
+      }
+    },
+    {
+      "name": "Mis ordenes",
+      "request": {
+        "method": "GET",
+        "header": [{"key": "Authorization", "value": "Token {{token}}"}],
+        "url": "{{baseUrl}}/api/ordenes/mis-ordenes/"
+      }
+    },
+    {
+      "name": "Swagger",
+      "request": {"method": "GET", "url": "{{baseUrl}}/api/docs/"}
+    },
+    {
+      "name": "Esquema OpenAPI",
+      "request": {"method": "GET", "url": "{{baseUrl}}/api/schema/"}
+    }
+  ]
+}

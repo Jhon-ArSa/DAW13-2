@@ -1,0 +1,15 @@
+HTTP/1.1 429 Too Many Requests
+Date: Thu, 26 Nov 2026 15:17:07 GMT
+Server: WSGIServer/0.2 CPython/3.10.9
+Content-Type: application/json
+Retry-After: 3453
+Vary: Accept, Cookie, origin
+Allow: GET, POST, HEAD, OPTIONS
+X-Frame-Options: DENY
+Content-Length: 71
+X-Content-Type-Options: nosniff
+Referrer-Policy: same-origin
+Cross-Origin-Opener-Policy: same-origin
+access-control-allow-origin: https://tecnomarket.pe
+access-control-allow-credentials: true
+
